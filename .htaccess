@@ -1,0 +1,25 @@
+# Uploaded the whole project into your host's public folder (public_html,
+# www, htdocs)? This file keeps .env, your database, vendor/ and app code out
+# of reach and serves the app from public/. When your server already points
+# at public/, this file is never read.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # No dotfiles (.env, .git, .htaccess), except .well-known for SSL certificates
+    RewriteCond %{REQUEST_URI} !^/\.well-known/
+    RewriteRule (^|/)\. - [F,L]
+
+    # Drop trailing slashes here, before the request moves into public/,
+    # so the redirect never exposes the folder name
+    RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} !-d
+    RewriteCond %{REQUEST_URI} ^(.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Without mod_rewrite nothing here can be protected, so refuse everything
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>
