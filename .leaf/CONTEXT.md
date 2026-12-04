@@ -17,7 +17,7 @@ Format rules, so every agent's edits stay compatible:
 3. A line wrapped in underscores is a placeholder. If it contains `agent:`, it is an instruction to you: act on it, then replace the line with real content (or delete it if it no longer applies).
 4. Keep entries to a single line each where possible, so edits from different agents merge cleanly.
 5. Never store secrets, keys, or tokens here. Refer to `.env` keys by name only.
-6. Do not duplicate mechanical information (routes, models, structure, modules). That lives in the code and in `php leaf context`. This file holds only what the code cannot say: goals, decisions, and the reasoning behind them.
+6. Do not duplicate mechanical information (routes, models, structure, modules). That lives in the code and in `leaf context`. This file holds only what the code cannot say: goals, decisions, and the reasoning behind them.
 
 When your work is complete:
 
