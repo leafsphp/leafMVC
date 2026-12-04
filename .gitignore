@@ -27,6 +27,7 @@ hot
 storage/framework
 storage/logs
 storage/database
+storage/app/db
 public/storage
 
 # Logs
