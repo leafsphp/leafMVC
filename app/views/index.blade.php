@@ -9,18 +9,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #fafaf9; --fg: #0c0a09; --muted: #57534e; --soft: #78716c;
-            --line: rgba(12,10,9,0.1); --card: #ffffff; --card-hover: #fafaf9;
-            --btn-bg: #1c1917; --btn-fg: #fafaf9; --btn-hover: #292524;
-            --btn2-bg: #ffffff; --btn2-hover: #fafaf9;
-            --term-bg: #171412; --term-line: rgba(255,255,255,0.08);
+            --bg: #fbf7f1; --fg: #120e0b; --muted: #5a524a; --soft: #8f867b;
+            --line: #e4ddd3; --card: #ffffff; --card-hover: #f7f4ef;
+            --btn-bg: #e8753a; --btn-fg: #120e0b; --btn-hover: #d4652e;
+            --btn2-bg: #ffffff; --btn2-hover: #f7f4ef;
+            --term-bg: #1a1613; --term-line: rgba(255,255,255,0.08);
         }
         @media (prefers-color-scheme: dark) {
             :root {
-                --bg: #0c0a09; --fg: #fafaf9; --muted: #a8a29e; --soft: #78716c;
-                --line: rgba(250,250,249,0.1); --card: #0c0a09; --card-hover: #171412;
-                --btn-bg: #fafaf9; --btn-fg: #1c1917; --btn-hover: #e7e5e4;
-                --btn2-bg: #0c0a09; --btn2-hover: #171412;
+                --bg: #120e0b; --fg: #f7f4ef; --muted: #b5aba0; --soft: #8f867b;
+                --line: rgba(255,255,255,0.08); --card: #120e0b; --card-hover: #1a1613;
+                --btn-bg: #e8753a; --btn-fg: #120e0b; --btn-hover: #f0955f;
+                --btn2-bg: #120e0b; --btn2-hover: #1a1613;
             }
         }
         * { box-sizing: border-box; margin: 0; }
@@ -34,9 +34,9 @@
         header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
         .brand { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
         .brand img { height: 28px; width: 28px; }
-        .badge { border: 1px solid var(--line); color: var(--soft); padding: 2px 6px; font-size: 11px; font-weight: 600; font-family: "JetBrains Mono", monospace; }
+        .badge { border: 1px solid var(--line); border-radius: 6px; color: var(--soft); padding: 2px 6px; font-size: 11px; font-weight: 600; font-family: "JetBrains Mono", monospace; }
         nav { display: flex; flex-wrap: wrap; gap: 4px; }
-        nav a { display: flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: 13px; font-weight: 500; color: var(--muted); transition: background .15s, color .15s; }
+        nav a { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 500; color: var(--muted); transition: background .15s, color .15s; }
         nav a:hover { background: rgba(128,128,128,0.08); color: var(--fg); }
         main { flex: 1; display: flex; flex-direction: column; }
         .hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 72px 0 64px; }
@@ -44,22 +44,19 @@
         @media (min-width: 640px) { h1 { font-size: 54px; } }
         .gradient { background: linear-gradient(135deg, #F5B731 0%, #E8753A 35%, #D4542B 65%, #C0392B 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
         .lead { margin: 18px auto 0; max-width: 30rem; font-size: 16px; line-height: 1.65; color: var(--muted); }
-        .terminal { position: relative; width: 100%; max-width: 620px; margin: 40px auto 0; border: 1px solid var(--term-line); background: var(--term-bg); color: #f5f5f4; padding: 26px 28px; font-size: 12.5px; line-height: 1.9; text-align: left; font-family: "JetBrains Mono", ui-monospace, monospace; }
-        .terminal::before, .terminal::after { content: ''; position: absolute; width: 5px; height: 5px; background: #E8753A; }
-        .terminal::before { top: -1px; left: -1px; }
-        .terminal::after { bottom: -1px; right: -1px; }
+        .terminal { position: relative; border-radius: 14px; width: 100%; max-width: 620px; margin: 40px auto 0; border: 1px solid var(--term-line); background: var(--term-bg); color: #f7f4ef; padding: 26px 28px; font-size: 12.5px; line-height: 1.9; text-align: left; font-family: "JetBrains Mono", ui-monospace, monospace; }
         .terminal .prompt { color: #E8753A; font-weight: 500; }
-        .terminal .out { color: #a8a29e; }
+        .terminal .out { color: #b5aba0; }
         .terminal .hi { color: #F5B731; }
         .terminal .sep { display: block; height: 1px; background: var(--term-line); margin: 16px -28px; }
         .actions { margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; font-size: 14px; font-weight: 500; transition: background .15s; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 10px; font-size: 14px; font-weight: 600; transition: background .15s; }
         .btn-primary { background: var(--btn-bg); color: var(--btn-fg); }
         .btn-primary:hover { background: var(--btn-hover); }
         .btn-secondary { border: 1px solid var(--line); background: var(--btn2-bg); }
         .btn-secondary:hover { background: var(--btn2-hover); }
         section.block { padding: 56px 0; border-top: 1px solid var(--line); }
-        .tilebed { margin-top: 24px; display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+        .tilebed { margin-top: 24px; border-radius: 14px; overflow: hidden; display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
         @media (min-width: 768px) { .tilebed { grid-template-columns: repeat(3, 1fr); } }
         .tile { background: var(--card); padding: 26px; transition: background .15s; min-width: 0; }
         .tile:hover { background: var(--card-hover); }
@@ -71,7 +68,7 @@
         .tile pre .str { color: #7c8a4d; }
         .tile pre .cmt { color: var(--soft); }
         .install-line { margin-top: 20px; font-size: 13px; color: var(--soft); }
-        .install-line code { color: var(--fg); border: 1px solid var(--line); padding: 3px 8px; }
+        .install-line code { color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; }
         footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 18px 0; border-top: 1px solid var(--line); font-size: 13px; color: var(--soft); font-family: "JetBrains Mono", monospace; }
         svg { flex-shrink: 0; }
         .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
