@@ -8,10 +8,11 @@ node_modules
 .env.backup
 .env.production
 
-# Build
-build
-dist
-compiled
+# Build (anchored, so folders like app/views/build are still tracked)
+/build
+/dist
+/compiled
+public/build
 
 # System/Editor
 .fleet
